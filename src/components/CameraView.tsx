@@ -446,6 +446,8 @@ function CameraView({ onPoseDetected, isActive, exerciseType }: CameraViewProps)
         scoreSum += lm.visibility;
       }
       posePool.score = scoreSum / results.poseLandmarks.length;
+      posePool.frameWidth = videoRef.current?.videoWidth || 480;
+      posePool.frameHeight = videoRef.current?.videoHeight || 360;
 
       // 通过 ref 调用，始终拿到最新的回调
       onPoseDetectedRef.current(posePool);

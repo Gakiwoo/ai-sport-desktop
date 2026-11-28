@@ -103,6 +103,9 @@ export function assertGoldenExpectation(
   if (exp.maxCount !== undefined) {
     expect(result.count).toBeLessThanOrEqual(exp.maxCount);
   }
+  if (fixture.exerciseType === 'standing_long_jump' && exp.finalPhaseOneOf?.length) {
+    expect(exp.finalPhaseOneOf).toContain(result.phase);
+  }
 
   // Desktop 计数器的 phase 命名与 Mobile fixture 定义的预期 phase 列表尚未统一
   // （跨端 phase 对齐属 R9 范围），此处跳过 phase 断言，仅校验 count / calibrated。

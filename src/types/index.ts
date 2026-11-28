@@ -18,6 +18,8 @@ export interface Keypoint {
 
 export interface Pose {
   keypoints: Keypoint[];
+  frameWidth?: number;
+  frameHeight?: number;
   /** 预构建的查找表，keypointMap.get(name) 代替 Array.find，O(1) */
   keypointMap?: Map<string, Keypoint>;
   score?: number;

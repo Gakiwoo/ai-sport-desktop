@@ -199,19 +199,19 @@ export function ropeSwingPose(): Pose {
 /** 立定跳远落地 — 身体前移（归一化坐标，与 Mobile 一致） */
 export function longJumpLandingPose(): Pose {
   return buildPose({
-    nose: { x: 0.6, y: 0.2, score: 0.9 },
-    left_shoulder: { x: 0.45, y: 0.28, score: 0.9 },
-    right_shoulder: { x: 0.75, y: 0.28, score: 0.9 },
+    nose: { x: 360 / 480, y: 72 / 360, score: 0.9 },
+    left_shoulder: { x: 288 / 480, y: 101 / 360, score: 0.9 },
+    right_shoulder: { x: 432 / 480, y: 101 / 360, score: 0.9 },
     left_elbow: { x: 0.4, y: 0.38, score: 0.9 },
     right_elbow: { x: 0.8, y: 0.38, score: 0.9 },
     left_wrist: { x: 0.38, y: 0.48, score: 0.9 },
     right_wrist: { x: 0.82, y: 0.48, score: 0.9 },
-    left_hip: { x: 0.5, y: 0.55, score: 0.9 },
-    right_hip: { x: 0.7, y: 0.55, score: 0.9 },
-    left_knee: { x: 0.5, y: 0.72, score: 0.9 },
-    right_knee: { x: 0.7, y: 0.72, score: 0.9 },
-    left_ankle: { x: 0.5, y: 0.9, score: 0.9 },
-    right_ankle: { x: 0.7, y: 0.9, score: 0.9 },
+    left_hip: { x: 300 / 480, y: 198 / 360, score: 0.9 },
+    right_hip: { x: 444 / 480, y: 198 / 360, score: 0.9 },
+    left_knee: { x: 300 / 480, y: 259 / 360, score: 0.9 },
+    right_knee: { x: 444 / 480, y: 259 / 360, score: 0.9 },
+    left_ankle: { x: 312 / 480, y: 324 / 360, score: 0.9 },
+    right_ankle: { x: 456 / 480, y: 324 / 360, score: 0.9 },
   });
 }
 

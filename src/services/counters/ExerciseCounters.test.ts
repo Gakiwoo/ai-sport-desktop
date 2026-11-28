@@ -250,17 +250,22 @@ describe('exercise counters stability boundaries', () => {
     expect(counter.getCount()).toBe(1);
   });
 
-  it.each([
-    ['vertical jump', () => new VerticalJumpCounter()],
-    ['standing long jump', () => new StandingLongJumpCounter()],
-  ])('%s counts one complete jump cycle', (_label, createCounter) => {
-    const counter = createCounter();
+  it('vertical jump counts one complete jump cycle', () => {
+    const counter = new VerticalJumpCounter();
 
     runFrames(counter, standingPose(), 60);
     runFrames(counter, airbornePose(), 18);
     runFrames(counter, standingPose(), 60);
 
     expect(counter.getCount()).toBe(1);
+  });
+
+  it('standing long jump rejects vertical motion without horizontal travel', () => {
+    const counter = new StandingLongJumpCounter();
+    runFrames(counter, standingPose(), 60);
+    runFrames(counter, airbornePose(), 18);
+    runFrames(counter, standingPose(), 60);
+    expect(counter.getCount()).toBe(0);
   });
 
   it('counts one complete jump rope cycle', () => {
